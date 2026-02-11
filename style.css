@@ -1,0 +1,1296 @@
+:root {
+    --primary-color: #ff6b9d;
+    /* ชมพู Anime */
+    --secondary-color: #6bccff;
+    /* ฟ้า Anime */
+    --accent-color: #ffcb6b;
+    /* เหลืองทอง */
+    --dark-bg: #2d2d44;
+    --light-bg: #f9f9fc;
+    --text-color: #333;
+    /* ปรับความใสให้มากขึ้น (ค่า Alpha 0.25) */
+    --glass-bg: rgba(255, 255, 255, 0.25);
+    --glass-hover: rgba(255, 255, 255, 0.45);
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+    --border-glass: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* ลบคำสั่งซ่อนเมาส์ออก เพื่อให้แสดงลูกศรปกติ */
+/* * { cursor: none !important; } */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Prompt', sans-serif;
+}
+
+body {
+    /* Animated Gradient Background */
+    background: linear-gradient(300deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1, #fad0c4);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: var(--text-color);
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* --- SAKURA MOUSE TRAIL --- */
+.cursor-sakura {
+    position: fixed;
+    pointer-events: none;
+    width: 15px;
+    /* ปรับขนาดให้ใหญ่ขึ้นเล็กน้อย */
+    height: 15px;
+    background: radial-gradient(circle at 10% 10%, #fff0f5, #ffb7b2);
+    border-radius: 100% 0 100% 0;
+    /* Petal Shape */
+    z-index: 9998;
+    box-shadow: 0 0 5px rgba(255, 183, 178, 0.6);
+    animation: cursor-fall 1.5s linear forwards;
+}
+
+@keyframes cursor-fall {
+    0% {
+        opacity: 1;
+        transform: scale(1) translate(0, 0) rotate(0deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.5) translate(20px, 60px) rotate(180deg);
+    }
+}
+
+/* --- MOVING PATTERN BACKGROUND --- */
+
+/* Hover State for Cursor */
+body.hovering #cursor-outline {
+    width: 50px;
+    height: 50px;
+    background-color: rgba(255, 107, 157, 0.1);
+    border-color: var(--primary-color);
+}
+
+/* --- SAKURA MOUSE TRAIL (New) --- */
+.cursor-sakura {
+    position: fixed;
+    pointer-events: none;
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(circle at 10% 10%, #fff0f5, #ffb7b2);
+    border-radius: 100% 0 100% 0;
+    /* Petal Shape */
+    z-index: 9998;
+    box-shadow: 0 0 5px rgba(255, 183, 178, 0.6);
+    animation: cursor-fall 1.5s linear forwards;
+}
+
+@keyframes cursor-fall {
+    0% {
+        opacity: 1;
+        transform: scale(1) translate(0, 0) rotate(0deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.5) translate(20px, 60px) rotate(180deg);
+    }
+}
+
+/* --- MOVING PATTERN BACKGROUND (NEW) --- */
+.bg-pattern {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* ลายจุด Polka Dot */
+    background-image: radial-gradient(rgba(255, 255, 255, 0.3) 2px, transparent 2px);
+    background-size: 40px 40px;
+    z-index: -2;
+    /* อยู่หลังเมฆ */
+    animation: movePattern 20s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes movePattern {
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: 40px 40px;
+    }
+}
+
+/* --- CLOUD ANIMATION --- */
+.cloud-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 100px;
+    animation: floatCloud linear infinite;
+}
+
+.cloud::after,
+.cloud::before {
+    content: '';
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.cloud-1 {
+    width: 120px;
+    height: 40px;
+    top: 10%;
+    left: -150px;
+    animation-duration: 25s;
+}
+
+.cloud-1::after {
+    width: 50px;
+    height: 50px;
+    top: -25px;
+    left: 20px;
+}
+
+.cloud-1::before {
+    width: 40px;
+    height: 40px;
+    top: -15px;
+    left: 60px;
+}
+
+.cloud-2 {
+    width: 180px;
+    height: 60px;
+    top: 30%;
+    left: -200px;
+    animation-duration: 35s;
+    animation-delay: 2s;
+    opacity: 0.6;
+}
+
+.cloud-2::after {
+    width: 70px;
+    height: 70px;
+    top: -35px;
+    left: 30px;
+}
+
+.cloud-2::before {
+    width: 60px;
+    height: 60px;
+    top: -25px;
+    left: 90px;
+}
+
+.cloud-3 {
+    width: 100px;
+    height: 35px;
+    top: 60%;
+    left: -120px;
+    animation-duration: 20s;
+    animation-delay: 5s;
+    opacity: 0.5;
+}
+
+.cloud-3::after {
+    width: 40px;
+    height: 40px;
+    top: -20px;
+    left: 15px;
+}
+
+.cloud-4 {
+    width: 150px;
+    height: 50px;
+    top: 80%;
+    left: -180px;
+    animation-duration: 30s;
+    animation-delay: 8s;
+    opacity: 0.7;
+}
+
+.cloud-4::after {
+    width: 60px;
+    height: 60px;
+    top: -30px;
+    left: 25px;
+}
+
+@keyframes floatCloud {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(120vw);
+    }
+}
+
+/* --- SAKURA ANIMATION --- */
+.sakura {
+    position: fixed;
+    top: -10px;
+    background: #fff0f5;
+    width: 10px;
+    height: 10px;
+    border-radius: 100% 0 100% 0;
+    opacity: 0.6;
+    z-index: -1;
+    pointer-events: none;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translate(0, -10px) rotate(0deg);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translate(100px, 100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* --- Animations --- */
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+@keyframes bounce-click {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(0.9);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gacha-shake {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(5deg);
+    }
+
+    50% {
+        transform: rotate(0deg);
+    }
+
+    75% {
+        transform: rotate(-5deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes float-orb {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(0.8) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(180deg);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+/* --- PIKACHU MASCOT ANIMATIONS --- */
+.mascot-container {
+    position: absolute;
+    right: 0%;
+    top: 0%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.pikachu-wrap {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    animation: pikachu-float 4s ease-in-out infinite;
+}
+
+.pikachu-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+    transform-origin: center bottom;
+    animation: pikachu-breathe 3s ease-in-out infinite;
+}
+
+.pikachu-spark {
+    position: absolute;
+    font-size: 40px;
+    color: #FFD700;
+    filter: drop-shadow(0 0 10px orange);
+    opacity: 0;
+    z-index: 2;
+    animation: spark-flash 2s infinite;
+}
+
+.spark-1 {
+    top: 20%;
+    left: 0%;
+    animation-delay: 0s;
+    transform: rotate(-20deg);
+}
+
+.spark-2 {
+    top: 50%;
+    right: -5%;
+    animation-delay: 0.6s;
+    transform: rotate(20deg);
+}
+
+.spark-3 {
+    top: -5%;
+    right: 30%;
+    animation-delay: 1.2s;
+    transform: rotate(10deg);
+}
+
+@keyframes pikachu-float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes pikachu-breathe {
+
+    0%,
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+
+    50% {
+        transform: scale(1.03) rotate(2deg);
+    }
+}
+
+@keyframes spark-flash {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    20% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+
+    40% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* --- UI Components --- */
+.btn-anime {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-anime:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 107, 157, 0.6);
+}
+
+.btn-anime:active {
+    animation: bounce-click 0.2s;
+}
+
+.btn-secondary {
+    background: var(--secondary-color);
+    box-shadow: 0 4px 15px rgba(107, 204, 255, 0.4);
+}
+
+.btn-secondary:hover {
+    box-shadow: 0 6px 20px rgba(107, 204, 255, 0.6);
+}
+
+.btn-danger {
+    background: #ff4757;
+    box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+}
+
+.btn-danger:hover {
+    box-shadow: 0 6px 20px rgba(255, 71, 87, 0.6);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- Navigation (Glassmorphism) --- */
+nav {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Fredoka One', cursive;
+    font-size: 28px;
+    color: var(--primary-color);
+    text-shadow: 2px 2px 0px #fff, 4px 4px 0px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo i {
+    animation: float 3s infinite ease-in-out;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 600;
+    transition: color 0.3s;
+    position: relative;
+}
+
+.nav-links li a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: var(--primary-color);
+    transition: width 0.3s;
+    border-radius: 2px;
+}
+
+.nav-links li a:hover::after {
+    width: 100%;
+}
+
+.user-panel {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.wallet-badge {
+    background: var(--accent-color);
+    color: #fff;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 4px 10px rgba(255, 203, 107, 0.4);
+}
+
+/* --- Sections (SPA Logic) --- */
+.page-section {
+    display: none;
+    padding: 40px 0;
+    animation: slideIn 0.5s ease-out;
+}
+
+.page-section.active {
+    display: block;
+}
+
+/* --- Glassmorphic Containers (Replaces White Backgrounds) --- */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: var(--border-glass);
+    border-radius: 30px;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: 3em;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+.hero p {
+    font-size: 1.2em;
+    color: #555;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+/* --- Products --- */
+.category-title {
+    font-size: 2em;
+    color: var(--dark-bg);
+    margin: 40px 0 20px;
+    border-left: 5px solid var(--primary-color);
+    padding-left: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-shadow: 0 2px 10px rgba(255, 255, 255, 0.5);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+/* --- About Us Premium Transparency --- */
+.about-glass-premium {
+    background: rgba(255, 255, 255, 0.05);
+    /* Ultra clear transparency */
+    backdrop-filter: blur(10px);
+    /* Reduced blur for clarity */
+    -webkit-backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.about-glass-premium:hover {
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 15px 45px rgba(31, 38, 135, 0.1);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.product-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: var(--border-glass);
+    border-radius: 20px;
+    padding: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    border-color: var(--secondary-color);
+    background: var(--glass-hover);
+}
+
+/* Shimmer Effect on Card Hover */
+.product-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transform: skewX(-25deg);
+    transition: 0.5s;
+}
+
+.product-card:hover::before {
+    left: 100%;
+    transition: 0.7s;
+}
+
+.product-img {
+    width: 100%;
+    height: 180px;
+    background: rgba(255, 255, 255, 0.3);
+    /* โปร่งแสงมากขึ้น */
+    border-radius: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    color: #aaa;
+    position: relative;
+    overflow: hidden;
+    /* Important for Zoom Effect */
+}
+
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    /* Premium smooth transition */
+}
+
+/* ZOOM EFFECT ON HOVER */
+.product-card:hover .product-img img {
+    transform: scale(1.1);
+    /* Zoom to 110% */
+}
+
+.out-of-stock-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 1.5em;
+    border-radius: 15px;
+    backdrop-filter: blur(2px);
+}
+
+.product-info h3 {
+    margin-bottom: 5px;
+    color: var(--dark-bg);
+}
+
+.product-info .price {
+    color: var(--primary-color);
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.product-details {
+    font-size: 0.8em;
+    color: #555;
+    margin: 10px 0;
+}
+
+.product-details li {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* --- Auth & Other Containers (Glassmorphism) --- */
+.auth-container,
+.admin-form-container,
+#cartItems,
+#shopFilterContainer,
+#adminProductList>div,
+#profile>div>div,
+#accountSwitcher>div {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+    border: var(--border-glass) !important;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.auth-container {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 30px;
+    text-align: center;
+}
+
+.input-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.input-group input,
+.input-group textarea,
+.input-group select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    font-size: 1em;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+/* --- Admin Dashboard Specific --- */
+.admin-form-container {
+    padding: 25px;
+    margin-bottom: 20px;
+    border-top: 5px solid var(--primary-color) !important;
+}
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+/* --- Gacha System (Premium Style) --- */
+.gacha-machine {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 5px solid var(--accent-color);
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 40px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.gacha-premium-box {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* The Floating Orb */
+.gacha-orb {
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), var(--primary-color));
+    border-radius: 50%;
+    box-shadow:
+        0 0 20px var(--primary-color),
+        inset -10px -10px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    color: white;
+    position: relative;
+    z-index: 2;
+    animation: float-orb 3s ease-in-out infinite;
+    border: 4px solid white;
+}
+
+/* Glossy Reflection */
+.gacha-orb::after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 25px;
+    width: 35px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.7;
+    transform: rotate(-45deg);
+}
+
+/* Twinkling Stars */
+.gacha-stars i {
+    position: absolute;
+    color: var(--accent-color);
+    filter: drop-shadow(0 0 5px rgba(255, 203, 107, 0.8));
+    animation: twinkle 1.5s infinite;
+}
+
+.gacha-stars i:nth-child(1) {
+    top: 10px;
+    left: 10px;
+    font-size: 20px;
+    animation-delay: 0s;
+}
+
+.gacha-stars i:nth-child(2) {
+    bottom: 20px;
+    right: 10px;
+    font-size: 28px;
+    animation-delay: 0.5s;
+}
+
+.gacha-stars i:nth-child(3) {
+    top: 50px;
+    right: 0;
+    font-size: 15px;
+    animation-delay: 1s;
+}
+
+/* When Shaking */
+.gacha-shaking .gacha-orb {
+    animation: gacha-shake 0.3s infinite !important;
+}
+
+/* --- Admin --- */
+/* --- Admin --- */
+.admin-secret-btn {
+    /* Moved to Navbar */
+    width: 40px;
+    height: 40px;
+    background: #333;
+    color: #333;
+    border-radius: 50%;
+    cursor: pointer;
+    opacity: 0.1;
+    /* Keep it subtle */
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 10px;
+    margin-left: 10px;
+    /* Space from user panel */
+}
+
+.admin-secret-btn:hover {
+    opacity: 1;
+    color: white;
+    transform: rotate(360deg);
+}
+
+/* NEW PREMIUM BACK BUTTON STYLES */
+.back-nav-btn {
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    z-index: 1001;
+    /* Above Nav */
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    /* Glassmorphism Base */
+    backdrop-filter: blur(10px);
+    border: 2px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    display: none;
+    /* Show only on subpages via JS */
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Bouncy transition */
+}
+
+.back-nav-btn:hover {
+    transform: scale(1.1) rotate(-10deg);
+    box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
+    /* Pink Glow */
+    background: white;
+}
+
+.back-nav-btn i.fa-chevron-left {
+    color: var(--primary-color);
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+/* Animated Mascot on Button */
+.mini-mascot-box {
+    position: absolute;
+    top: -25px;
+    right: -15px;
+    width: 50px;
+    height: 50px;
+    pointer-events: none;
+    animation: mascot-float 3s ease-in-out infinite;
+}
+
+.mini-mascot {
+    font-size: 35px;
+    filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.1));
+    animation: mascot-wiggle 2s ease-in-out infinite;
+}
+
+@keyframes mascot-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes mascot-wiggle {
+
+    0%,
+    100% {
+        transform: rotate(-5deg);
+    }
+
+    50% {
+        transform: rotate(5deg);
+    }
+}
+
+/* --- Notifications / Toast --- */
+.toast-container {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 2000;
+}
+
+.toast {
+    background: white;
+    padding: 15px 25px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: slideIn 0.3s forwards;
+    min-width: 250px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+
+    /* Simplified for mobile demo */
+    .hero h1 {
+        font-size: 2em;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* .mascot-float { display: none; } */
+    /* Removed to show Dragon on mobile too or adjust if needed */
+}
+
+/* --- NEW PREMIUM ANIMATIONS --- */
+
+@keyframes devCardFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes avatarBreathe {
+
+    0%,
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(255, 107, 157, 0);
+    }
+
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 15px rgba(255, 107, 157, 0.5);
+    }
+}
+
+@keyframes bgFloatingIcon {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0.3;
+    }
+
+    50% {
+        transform: translate(20px, -20px) rotate(15deg);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0.3;
+    }
+}
+
+.dev-card-container {
+    display: flex;
+    gap: 30px;
+    margin-top: 30px;
+    justify-content: center;
+    perspective: 1000px;
+    /* For 3D Tilt Effect if needed */
+}
+
+.dev-card {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.05);
+    /* Increased clarity */
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    max-width: 350px;
+}
+
+/* Floating Animation by Default */
+.dev-card {
+    animation: devCardFloat 5s ease-in-out infinite;
+}
+
+.dev-card:nth-child(2) {
+    animation-delay: 2.5s;
+}
+
+/* Hover Effect: Lift + Glow + Border */
+.dev-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    background: rgba(255, 255, 255, 0.3);
+    border-color: var(--primary-color);
+    box-shadow: 0 20px 40px rgba(255, 107, 157, 0.3);
+}
+
+/*ความสูงรูปผู้จักทำ*/
+.dev-avatar-img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 4px solid var(--primary-color);
+    object-fit: cover;
+    margin-bottom: 20px;
+    transition: transform 0.5s ease;
+    animation: avatarBreathe 4s ease-in-out infinite;
+}
+
+.dev-card:hover .dev-avatar-img {
+    transform: rotate(360deg);
+    border-color: var(--accent-color);
+}
+
+.dev-role-badge {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Background Decorations for About Section */
+.about-decor-icon {
+    position: absolute;
+    font-size: 2em;
+    color: var(--primary-color);
+    opacity: 0.2;
+    z-index: 0;
+    pointer-events: none;
+    animation: bgFloatingIcon 6s ease-in-out infinite;
+}
+
+.decor-1 {
+    top: 10%;
+    left: 5%;
+    animation-delay: 0s;
+    font-size: 3em;
+}
+
+.decor-2 {
+    bottom: 10%;
+    right: 5%;
+    animation-delay: 2s;
+    font-size: 2.5em;
+    color: var(--secondary-color);
+}
+
+.decor-3 {
+    top: 55%;
+    left: 38%;
+    animation-delay: 4s;
+    font-size: 4em;
+    opacity: 0.1;
+}
+
+/* --- HISTORY MODAL (Transparent Background) --- */
+.history-modal-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.18);
+    /* subtle dim, see-through */
+    z-index: 3000;
+    padding: 20px;
+}
+
+.history-modal-overlay .modal-content {
+    width: 100%;
+    max-width: 720px;
+    background: rgba(255, 255, 255, 0.06);
+    /* very transparent glass */
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 18px 18px 22px 18px;
+    border-radius: 14px;
+    color: var(--text-color);
+    position: relative;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.history-modal-overlay .modal-content h3 {
+    color: var(--primary-color);
+}
